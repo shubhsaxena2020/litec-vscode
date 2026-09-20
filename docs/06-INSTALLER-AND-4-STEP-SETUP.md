@@ -1,9 +1,31 @@
 # 06 — Installer & 4-Step Setup Design
 
 **Status:** First draft from Antigravity's research (2026-09-20), reconciled with
-doc 07's Marketplace-vs-webpage tension.
+doc 07's Marketplace-vs-webpage tension, then corrected after a Codex adversarial
+review (full log at `research/logs/codex_review_of_antigravity_docs.log`) that found
+the "4 steps" framing was only true for one specific scenario.
 
-## Target student journey (the 4 steps, as designed)
+## Correction: "4 steps" is scenario-dependent, not a single universal number
+
+The adversarial review's central catch here: the 4-step journey below only holds for
+"VS Code already installed via the normal installer, compiler already present." A
+first-time student might also need to install VS Code itself, approve a browser
+protocol-handoff prompt, approve a compiler download, wait for a real (not
+instant) toolchain download, or work around a blocked Marketplace/proxy on a college
+network. **The honest way to state this target: measure and report the step count
+separately for each real scenario, not one blended number:**
+
+1. VS Code + compiler both already present (the owner's own current setup) — this is
+   where "4 steps" genuinely holds.
+2. VS Code present, compiler absent — adds the bootstrap-download step from below.
+3. Nothing present (fresh machine) — adds VS Code installation itself.
+4. Locked-down/offline lab machine — likely needs the `.vsix` fallback path (doc 07),
+   with its own different, longer step count.
+
+Phase 4's dogfooding and Phase 5's rollout should measure real step counts per
+scenario rather than repeating "4 steps" as an unconditional marketing claim.
+
+## Target student journey (scenario 1: compiler already present)
 
 1. **Install the extension** — via Marketplace search-and-click (3 sub-steps but one
    mental "step" for the student) or a one-click `vscode:extension/...` webpage link
@@ -48,3 +70,25 @@ on our own site) triggers GPLv3's source-availability obligations. **The bootstr
 must fetch directly from the upstream project's own release host** (e.g.
 `skeeto/w64devkit`'s or `brechtsanders/winlibs_mingw`'s GitHub releases), never
 re-host a copy as a LiteC-owned asset.
+
+## Bootstrap design checklist — surfaced by adversarial review, not yet designed
+
+The review found the bootstrap plan as written only names a size estimate — it doesn't
+yet specify the real engineering needed before this ships. Required before Phase 3
+implementation, not optional hardening:
+
+- An exact, version-pinned artifact and architecture selection (not "a portable
+  MinGW-w64 build" in the abstract).
+- Cryptographic hash or signature verification of the downloaded archive.
+- Safe archive extraction (path traversal, partial-download, and disk-space checks).
+- An update/rollback story if a bundled compiler needs to change later.
+- Explicit handling for antivirus/SmartScreen flags on the downloaded/extracted
+  binaries — a realistic risk already flagged in doc 09.
+- Proxy/offline behavior for locked-down college networks.
+- Confirming the resulting `gcc.exe`/`g++.exe` can actually find their own runtime
+  DLLs (`libgcc`, `libstdc++`) at the extracted location, not just that the binary
+  downloaded successfully.
+- Uninstall/cleanup path if a student removes the extension.
+- "No admin rights needed" is a reasonable design target, not a guarantee — corporate
+  or college endpoint-protection policies can still block executable downloads or
+  execution outright regardless of where the file lives.

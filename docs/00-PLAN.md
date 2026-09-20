@@ -46,6 +46,17 @@ Ubuntu/Linux/WSL.
   distribution costs 6-7 friction-heavy steps versus Marketplace's 3 — needs a real
   hands-on test of a `vscode:extension/...` deep link before the public rollout design
   is final.
+- **2026-09-20** — Second adversarial cross-review (Codex reviewing Antigravity's
+  architecture/distribution docs) found a real correctness bug: the original two-phase
+  execution design could misdeliver a second Run's command as stdin to an
+  already-running program. Doc 03 revised to require one-active-run-per-file as a hard
+  invariant. Same review verified the `vscode:extension/...` deep link is real
+  (Microsoft's own docs use it) but conditional (needs VS Code already installed and
+  its protocol handler registered, differs Windows vs Linux, not always literally one
+  click) — kept as a best-effort enhancement with a Marketplace-search fallback, never
+  the sole install path. Also caught a time-sensitive fact: Azure DevOps PATs for
+  Marketplace publishing retire December 1, 2026 — doc 07's plan now targets Microsoft
+  Entra ID-based publishing instead.
 - **2026-09-20** — Reversed after adversarial cross-review (doc 01): TinyCC is
   **dropped entirely**, not kept as an optional fast mode. The original recommendation
   over-weighted a batch-throughput benchmark; per-file (the real usage pattern) the

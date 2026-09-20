@@ -95,6 +95,49 @@ Click "▶ Run" (editor title button or keybinding) → detect/confirm compiler 
 the binary with full interactive stdio → on failure, Problems panel populates and
 nothing executes.
 
+## 5a. Unsolved problems found by adversarial review — must be resolved before implementation
+
+A Codex adversarial review (2026-09-20, full log at
+`research/logs/codex_review_of_antigravity_docs.log`) found the two-phase design above
+is not production-safe as originally specified. These are real flaws, independently
+plausible and grounded in cited VS Code/Node behavior — not stylistic nitpicks:
+
+1. **Race condition: a second Run can misdeliver its command as program input.**
+   `terminal.sendText()` writes into the terminal's underlying shell/pty. If the
+   currently running program is waiting at a `scanf`/`cin` prompt, that shell is not
+   listening — a second Run's command text gets typed into the *waiting program* as
+   stdin, not executed by the shell. **Required fix, not optional polish:** the
+   extension must track one active run per file, refuse (or explicitly kill) a second
+   Run while one is active, rather than blindly reusing the terminal.
+2. **`execFile` only protects the compile phase, not execution.** The original design
+   implied "no shell injection" as a blanket property; that's only true for the
+   compile step. The run step still goes through `terminal.sendText()`, which passes a
+   string through whatever shell the terminal uses (PowerShell, cmd.exe, Git Bash,
+   WSL) — and those don't share one universally safe quoting scheme for paths
+   containing spaces, `&`, `$`, backticks, or parentheses (several real filenames in
+   the actual test corpus already have spaces). **Needs either shell-specific quoting
+   per detected shell, or — cleaner — a custom VS Code pseudoterminal that spawns the
+   compiled executable directly without going through a shell at all.** This is
+   unresolved design work for Phase 1, not something to gloss over.
+3. **Unsaved-buffer / stale-version mismatch.** `execFile` compiles the file on disk,
+   not the editor's in-memory buffer. Without an explicit policy, a student can be
+   looking at unsaved edits while the compiler builds the last-saved version, or see
+   diagnostics that belong to an older version of the file. **Required: either
+   save-before-compile, or copy an immutable snapshot to a per-run temp directory —
+   plus a document-version token so stale diagnostics from a superseded compile are
+   discarded, never applied to newer text.**
+4. **`gcc` vs `g++` driver, precisely.** `gcc file.cpp` can compile C++ syntax, but
+   correct C++ standard-library linking normally requires the `g++` driver — the
+   extension must dispatch on file extension to the correct driver, not just "gcc for
+   both."
+
+**Design invariant list, required before this architecture ships:** one active run per
+file; explicit cancel/terminate of a previous run before starting a new one; an
+immutable source snapshot per compile; a unique output path per run; no stale
+diagnostics applied to newer text; explicit behavior for dirty/unsaved and untitled
+files; and an explicit support matrix for local/WSL/remote environment mismatches
+(doc 08) rather than treating "Windows / Ubuntu / WSL" as one uniform case.
+
 ## 5. Error handling
 
 Scoped deliberately narrow: parse the one well-known GCC diagnostic line format

@@ -44,6 +44,21 @@ research and dogfooding surface more.
    specifiers behave differently between MinGW's two runtime variants. Addressed by
    detection-order preference for `ucrt64` in doc 03 — flagged here for the same
    reason.
+8. **Real race condition: a second Run can misdeliver its command as program input**
+   (doc 03, found by adversarial review). If a student clicks Run again while an
+   earlier run is still waiting at a `scanf`/`cin` prompt, the reused terminal's
+   `sendText()` call is typed into the *waiting program*, not executed as a new
+   command. This is a genuine correctness bug in the original architecture, not a
+   theoretical edge case — doc 03 now requires one-active-run-per-file as a hard
+   invariant before this ships.
+9. **Marketplace publishing plan is time-sensitive.** Verified against current
+   official VS Code publishing docs: global Azure DevOps Personal Access Tokens for
+   Marketplace publishing are being retired **December 1, 2026**, in favor of
+   Microsoft Entra ID-based publishing. Doc 07's publishing pipeline must be built
+   against the Entra ID path from the start, not the soon-to-be-retired PAT flow.
+10. **Compiler bootstrap is a real, underspecified engineering task**, not a minor
+    detail (doc 06's new checklist) — hash verification, safe extraction, DLL
+    discoverability, and antivirus handling all need real design work in Phase 3.
 
 ## Open questions for the owner
 
