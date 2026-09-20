@@ -1,20 +1,38 @@
 # 06 — Installer & 4-Step Setup Design
 
-**Status:** PENDING — depends on Antigravity's distribution-path research (task 4) and
-the backend choice in doc 01 (a backend that's a single portable binary is much easier
-to bundle than one requiring an installer).
+**Status:** First draft from Antigravity's research (2026-09-20), reconciled with
+doc 07's Marketplace-vs-webpage tension.
 
-## Target
+## Target student journey (the 4 steps, as designed)
 
-A student with no dev background goes from "nothing installed" to "first successful
-compile and run" in 4 steps or fewer, on Windows.
+1. **Install the extension** — via Marketplace search-and-click (3 sub-steps but one
+   mental "step" for the student) or a one-click `vscode:extension/...` webpage link
+   (see doc 07 — needs hands-on verification before we rely on it).
+2. **Open/create a `.c` file** — nothing extension-specific here.
+3. **Click "▶ Run C/C++"** (editor title button, or a keybinding) — if a compiler is
+   already detected on the machine, this goes straight to compiling.
+4. **See output / provide input** — the integrated terminal opens automatically,
+   handles `scanf`/`cin` natively, shows results.
 
-## 1. Candidate step sequences
+**Escape hatch built into step 3, not counted as a 5th step for most students:** if no
+compiler is detected at all, step 3 triggers a single dialog offering an automatic,
+no-admin-rights portable compiler download (extracted into the extension's own storage
+folder) or a manual "point me at gcc.exe" file picker. For students who already have
+MinGW installed (true for anyone who's used the current class setup, including the
+owner), this branch never fires — detection succeeds silently and step 3 goes straight
+to compiling.
 
-*(pending — to be filled in once we know whether the backend can be bundled inside the
-.vsix itself, or needs a separate downloaded installer)*
+## What counts as a "step"
 
-## 2. What counts as a "step"
+One user-initiated action (a click, a keypress, or typing a search term) that the
+student must consciously perform. Passive things the extension does on its own
+(detection, silent config generation) don't count against the total — this keeps the
+step-count honest rather than fudged by moving work into "invisible" steps that are
+still really the student doing something.
 
-*(pending — needs a concrete definition, e.g. "one user-initiated click or command",
-so step-counting isn't fudged later)*
+## Open item
+
+The portable-compiler auto-download path (for a machine with zero compiler installed)
+needs a real decision on what gets bundled/fetched — depends directly on
+`01-RESEARCH-COMPILER-BACKENDS.md`'s outcome. A single portable `.exe` (like TinyCC)
+is trivial to bootstrap this way; a full MinGW-w64 distribution is not.

@@ -37,3 +37,10 @@ research and dogfooding surface more.
    timeline? (Confirmed in this session as: existing-backend approach, not from
    scratch — recorded here so it isn't silently re-litigated later.)
 3. Working name is "LiteC" — placeholder, not confirmed with the owner yet.
+4. **Marketplace vs. webpage-hosted install (see doc 07 for the full comparison).**
+   The original brief described hosting the download/setup on a webpage, which points
+   toward a raw `.vsix` — but that path is 6-7 friction-heavy steps including a
+   browser security warning, while Marketplace publishing gets to 3 clean steps. A
+   `vscode:extension/...` deep link from the webpage might reconcile both, but that
+   needs a real hands-on test (not yet done) before being relied on for the public
+   rollout. Needs the owner's call once that test happens.
