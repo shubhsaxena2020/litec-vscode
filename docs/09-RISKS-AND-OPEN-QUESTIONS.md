@@ -19,14 +19,31 @@ research and dogfooding surface more.
    rather than personal laptops, the "4 step" install may not be achievable there
    regardless of how light the extension is. Needs the owner's input on whether the
    target environment is personal laptops, college lab machines, or both.
-4. **Licensing of the bundled/recommended compiler.** GCC is GPL, TinyCC is LGPL,
-   Clang/LLVM is Apache 2.0/NCSA — redistributing a compiler binary inside or alongside
-   our extension needs the correct license notice/attribution. Not a blocker, but must
-   be handled correctly before public distribution, not skipped.
+4. **Licensing of the bundled/recommended compiler — sharpened after doc 01's
+   adversarial review.** GCC/binutils/GDB are GPLv3. The GCC Runtime Library Exception
+   covers compiling and distributing *student code* freely, but redistributing the GCC
+   *binaries themselves* (bundling in our `.vsix`, hosting our own zip) would trigger
+   GPLv3's source-availability obligations for the whole toolchain and its
+   dependencies. **Concrete mitigation, not just a notice:** the Phase 3 bootstrapper
+   must fetch the portable compiler directly from its upstream project's own release
+   host (e.g. `skeeto/w64devkit` or `brechtsanders/winlibs_mingw` on GitHub), never
+   re-host a copy as our own asset. This is now a real implementation constraint on
+   doc 06, not just a documentation task.
 5. **Correlated failure risk from research delegation.** Per this session's own
    multi-AI-framework quality gates, any claim two delegates happen to agree on still
    needs a primary-source check — agreement isn't independent confirmation if both are
-   restating the same secondary source.
+   restating the same secondary source. (Concretely useful here: the first research
+   pass got one real thing wrong — see doc 01 — and it was an adversarial review from
+   a *different* delegate, not agreement between two, that caught it.)
+6. **Missing-DLL failure for compiled C++ programs** (doc 01/03) — MinGW G++ links
+   `libstdc++-6.dll`/`libgcc_s_seh-1.dll` dynamically by default; a student's compiled
+   `.exe` fails outside a PATH containing the toolchain unless the extension always
+   passes `-static-libgcc -static-libstdc++`. Addressed in doc 03's compile command
+   design — flagged here so it isn't quietly dropped during implementation.
+7. **UCRT vs MSVCRT runtime fragmentation** (doc 01/03) — some C99 `printf` format
+   specifiers behave differently between MinGW's two runtime variants. Addressed by
+   detection-order preference for `ucrt64` in doc 03 — flagged here for the same
+   reason.
 
 ## Open questions for the owner
 

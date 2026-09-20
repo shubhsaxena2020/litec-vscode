@@ -32,11 +32,19 @@ still really the student doing something.
 
 ## Resolved: what the auto-download bootstrap fetches
 
-Doc 01 settled this: GCC/G++ (MinGW-w64) is the primary backend, since it's the only
-tested option supporting both C and C++, and it's already installed on this machine
-and likely most classmates who followed the same class setup. So the "nothing
-installed" bootstrap path needs a portable MinGW-w64 build (not a single tiny `.exe`
-like TinyCC, which is C-only and disqualified as the universal fallback) — this is a
-real, larger download than originally hoped, and the exact packaged size needs to be
-measured once Phase 3 actually builds the bootstrapper, not assumed. TinyCC remains
-available as an explicit opt-in fast-mode setting, not the safety-net default.
+Doc 01 settled this, then revised it after adversarial review: GCC/G++ (MinGW-w64) is
+the sole backend — TinyCC was reconsidered and dropped entirely, not kept even as an
+optional mode (real C99 conformance bug, C++ incompatibility, imperceptible real-world
+speed benefit at single-file granularity). So the "nothing installed" bootstrap path
+needs a portable MinGW-w64 build. The adversarial review surfaced real candidates and
+rough sizes for this: `w64devkit` (~67MB download, ~500MB extracted, zero
+MSYS2/registry overhead) or `winlibs` (~67-274MB depending on archive format,
+~650MB extracted) — both need a real hands-on install-and-measure pass in Phase 3, not
+just the sizes as reported by a delegate's research.
+
+**Legal constraint on this bootstrap, not just a technical one:** GCC/binutils/GDB are
+GPLv3. Redistributing their binaries ourselves (bundling in the `.vsix`, hosting a zip
+on our own site) triggers GPLv3's source-availability obligations. **The bootstrapper
+must fetch directly from the upstream project's own release host** (e.g.
+`skeeto/w64devkit`'s or `brechtsanders/winlibs_mingw`'s GitHub releases), never
+re-host a copy as a LiteC-owned asset.

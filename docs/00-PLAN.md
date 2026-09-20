@@ -46,6 +46,14 @@ Ubuntu/Linux/WSL.
   distribution costs 6-7 friction-heavy steps versus Marketplace's 3 — needs a real
   hands-on test of a `vscode:extension/...` deep link before the public rollout design
   is final.
+- **2026-09-20** — Reversed after adversarial cross-review (doc 01): TinyCC is
+  **dropped entirely**, not kept as an optional fast mode. The original recommendation
+  over-weighted a batch-throughput benchmark; per-file (the real usage pattern) the
+  speed difference is imperceptible, while TinyCC carries a real C99 conformance bug,
+  no C++ support, and realistic antivirus-quarantine risk for an unsigned third-party
+  binary. GCC/G++ is now the sole backend, decided specifically because a *different*
+  delegate reviewing the first delegate's own work caught this — not because two
+  delegates agreed.
 
 ## Document index
 

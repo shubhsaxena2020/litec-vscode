@@ -23,14 +23,19 @@ will be finalized once `01-RESEARCH-COMPILER-BACKENDS.md` is complete.
     task-selection popups and complicates the "one click, one file" flow beginners
     need.
 - **Chosen pattern — two-phase hybrid:**
-  1. **Headless compile** via `child_process.execFile("gcc", [file, "-o", out])` —
-     `execFile`, not `exec`, so no shell interpolation and no injection surface (Code
-     Runner's CVE-2025-65715, confirmed real in doc 02, is exactly the class of bug
-     `execFile` avoids). On failure, parse GCC's `file:line:col: error: message`
-     format into a `vscode.DiagnosticCollection` (real red squiggles + Problems panel)
-     instead of dumping raw stderr. Do not open a terminal on failure — this prevents
-     the classic beginner confusion of an old, stale binary re-running after a fresh
-     compile error.
+  1. **Headless compile** via `child_process.execFile("gcc", [file, "-o", out])` for C,
+     `execFile("g++", [file, "-o", out, "-static-libgcc", "-static-libstdc++"])` for
+     C++ — `execFile`, not `exec`, so no shell interpolation and no injection surface
+     (Code Runner's CVE-2025-65715, confirmed real in doc 02, is exactly the class of
+     bug `execFile` avoids). **The `-static-libgcc -static-libstdc++` flags on C++
+     builds are required, not optional** — without them, MinGW G++ dynamically links
+     `libstdc++-6.dll`/`libgcc_s_seh-1.dll`, and any compiled `.exe` run outside a PATH
+     that includes the toolchain's `bin` folder fails with a missing-DLL error (real
+     finding from doc 01's adversarial review). On failure, parse GCC's
+     `file:line:col: error: message` format into a `vscode.DiagnosticCollection` (real
+     red squiggles + Problems panel) instead of dumping raw stderr. Do not open a
+     terminal on failure — this prevents the classic beginner confusion of an old,
+     stale binary re-running after a fresh compile error.
   2. **Run** in a reused, named integrated terminal (`vscode.window.terminals.find(...)`
      or create one) via `terminal.sendText()` once compilation succeeds. This is the
      only path that gives genuine, native interactive `stdin` for `scanf`/`cin`,
@@ -57,10 +62,13 @@ Never ask the student to hand-edit JSON or touch System Environment Variables. O
 
 1. Check `PATH` (`where gcc`/`where g++` on Windows / `which gcc`/`which g++` on
    Ubuntu/WSL) — resolved as primary backend per doc 01.
-2. If not found, probe well-known install locations directly (Windows:
-   `C:\msys64\ucrt64\bin\gcc.exe`, `C:\msys64\mingw64\bin\gcc.exe` — matches this
-   machine's real, confirmed-working setup — `C:\MinGW\bin\gcc.exe`,
-   `C:\TDM-GCC-64\bin\gcc.exe`; Ubuntu/WSL: `/usr/bin/gcc`, `/usr/bin/g++`).
+2. If not found, probe well-known install locations directly. **On Windows, check
+   `C:\msys64\ucrt64\bin\gcc.exe` before `C:\msys64\mingw64\bin\gcc.exe`** (order
+   matters — doc 01's review found real UCRT-vs-MSVCRT `printf` format-specifier
+   fragmentation between the two; preferring `ucrt64` when both exist avoids handing
+   some students a runtime with weaker C99 `printf` support than others), then
+   `C:\MinGW\bin\gcc.exe`, `C:\TDM-GCC-64\bin\gcc.exe`; Ubuntu/WSL: `/usr/bin/gcc`,
+   `/usr/bin/g++`.
 3. Check the extension's own `globalStorageUri` for a previously-bootstrapped portable
    compiler.
 4. If still nothing: show one dialog with two real options — "download a portable
@@ -68,12 +76,14 @@ Never ask the student to hand-edit JSON or touch System Environment Variables. O
    picker). On Ubuntu/WSL, offer to run `sudo apt install -y build-essential` directly
    in an integrated terminal (confirmed ~159MiB real dependency footprint, per doc 01).
 
-**What the auto-download bootstrap actually fetches (resolved by doc 01):** not a
-generic "portable compiler" — specifically a portable MinGW-w64 GCC/G++ bundle (the
-extension's primary, C++-capable backend), since TinyCC's C-only limitation (it
-rejects `.cpp` files outright, confirmed in doc 01) disqualifies it as the universal
-fallback. TinyCC stays available as an explicit opt-in "fast C-only mode" setting
-(doc 01's ~10x compile-speed win on this real corpus), not the safety-net default.
+**What the auto-download bootstrap actually fetches (resolved by doc 01, revised after
+adversarial review):** a portable MinGW-w64 GCC/G++ bundle — the extension's sole
+backend. TinyCC was reconsidered and dropped entirely (not kept as an optional fast
+mode): its batch-level ~10x speedup doesn't survive contact with real single-file usage
+(~175ms vs ~18ms, both under the ~100-200ms human-perceptible-delay threshold), it has
+a real C99 conformance bug (exits with the wrong code on valid student code missing an
+explicit `return 0;`), and it can't compile C++ at all. One compiler, one diagnostic
+parser, no student-facing toolchain switch to get confused by.
 
 This is the mechanism that makes the "4 steps or fewer" target achievable even on a
 machine with nothing pre-installed — see doc 06.
@@ -87,8 +97,8 @@ nothing executes.
 
 ## 5. Error handling
 
-Scoped deliberately narrow: parse the one well-known GCC/Clang diagnostic line format
-into VS Code's native diagnostics API. No attempt at a general problem-matcher
-framework, no speculative handling of compiler backends we haven't chosen yet — this
-gets revisited once doc 01's backend choice is final, since TinyCC's error format
-differs from GCC's and would need its own parser if selected.
+Scoped deliberately narrow: parse the one well-known GCC diagnostic line format
+(`file:line:col: error/warning: message`) into VS Code's native diagnostics API. No
+attempt at a general problem-matcher framework, and — after doc 01's revised
+recommendation dropped TinyCC entirely — no need for a second parser for a different
+compiler's error format either. One backend, one diagnostic format.
