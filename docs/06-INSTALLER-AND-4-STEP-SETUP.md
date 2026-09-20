@@ -30,9 +30,13 @@ student must consciously perform. Passive things the extension does on its own
 step-count honest rather than fudged by moving work into "invisible" steps that are
 still really the student doing something.
 
-## Open item
+## Resolved: what the auto-download bootstrap fetches
 
-The portable-compiler auto-download path (for a machine with zero compiler installed)
-needs a real decision on what gets bundled/fetched — depends directly on
-`01-RESEARCH-COMPILER-BACKENDS.md`'s outcome. A single portable `.exe` (like TinyCC)
-is trivial to bootstrap this way; a full MinGW-w64 distribution is not.
+Doc 01 settled this: GCC/G++ (MinGW-w64) is the primary backend, since it's the only
+tested option supporting both C and C++, and it's already installed on this machine
+and likely most classmates who followed the same class setup. So the "nothing
+installed" bootstrap path needs a portable MinGW-w64 build (not a single tiny `.exe`
+like TinyCC, which is C-only and disqualified as the universal fallback) — this is a
+real, larger download than originally hoped, and the exact packaged size needs to be
+measured once Phase 3 actually builds the bootstrapper, not assumed. TinyCC remains
+available as an explicit opt-in fast-mode setting, not the safety-net default.

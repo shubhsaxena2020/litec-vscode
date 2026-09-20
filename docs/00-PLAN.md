@@ -27,6 +27,25 @@ Ubuntu/Linux/WSL.
   a minimal extension around it.
 - **2026-09-20** — Confirmed scope includes Ubuntu/Linux (not just Windows) — the
   extension needs to detect/bootstrap a compiler backend cross-platform.
+- **2026-09-20** — Backend decision (doc 01, hands-on tested against the real
+  coursework corpus): **MinGW-w64 GCC/G++ is the primary backend** (only tested option
+  supporting both C and C++, already installed on this machine, 26/27 real files
+  compiled correctly). TinyCC kept as an optional C-only fast mode (~10x faster on this
+  corpus, but rejects `.cpp` files outright — disqualifying as the default). Zig cc and
+  Clang/LLVM researched but not selected — real Windows footprints of 93-96MiB and
+  434.5-822MB respectively worked against the "lightest possible" goal without a
+  strong enough offsetting advantage for this audience.
+- **2026-09-20** — Extension architecture decision (doc 03): two-phase hybrid
+  execution (headless `execFile` compile with diagnostics, then a reused integrated
+  terminal for interactive run) — chosen specifically because it's the only tested
+  pattern that supports both real interactive `scanf`/`cin` input AND clean compiler
+  diagnostics, unlike every existing competing extension researched (doc 02), each of
+  which has a confirmed real flaw in one of those two dimensions.
+- **2026-09-20** — Open tension flagged, not yet resolved: the original brief
+  described a webpage-hosted download, but research (doc 07) shows raw `.vsix`
+  distribution costs 6-7 friction-heavy steps versus Marketplace's 3 — needs a real
+  hands-on test of a `vscode:extension/...` deep link before the public rollout design
+  is final.
 
 ## Document index
 
@@ -46,7 +65,15 @@ Ubuntu/Linux/WSL.
 
 ## Current phase
 
-**Phase 0: Research.** Two research/benchmark tasks dispatched to Codex and Antigravity
-(2026-09-20). This document and its siblings get filled in once those results are
-returned, read in full, and verified against primary sources (per this session's
-multi-AI-framework quality gates) — not copied in raw.
+**Phase 0: Research — complete.** Both delegated research tasks (Codex: hands-on
+compiler backend benchmarking; Antigravity: extension landscape and architecture
+research) returned, were read in full, and had every specific citation independently
+re-checked against primary sources (13 GitHub issue numbers verified via `gh issue
+view`, 1 CVE verified via NVD) before being written into these docs — 4 of those
+citations turned out to be wrong/mismatched and were corrected rather than passed
+through (see doc 02). All 11 docs are now filled in except doc 10, which depends on a
+still-open item in doc 07 (the Marketplace-vs-webpage install-flow test).
+
+**Next: implementation (Phase 1), pending the owner's review of this research.** Per
+the owner's own instruction, code implementation does not start until after this
+document set has been reviewed.

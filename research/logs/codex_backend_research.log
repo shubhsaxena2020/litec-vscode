@@ -4727,3 +4727,1091 @@ RUN=2 SECONDS=0.223406 OUTPUT_BYTES=467470
 RUN=3 SECONDS=0.206292 OUTPUT_BYTES=467470
 
 web search: 
+web search: https://ziglang.org/download/
+web search: 
+web search: 'TinyCC not only supports ANSI C'
+web search: 
+web search: https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.7
+web search: 
+web search: site:clang.llvm.org/docs/CStatus.html C17 Clang support ...
+web search: 
+web search: site:gcc.gnu.org/projects/cxx-status C++17 GCC complete support official ...
+codex
+The source research is now anchored in official GCC/Clang/LLVM/Ubuntu/TinyCC/Zig documentation and package metadata, with cpptools’ own issue tracker used only for the IDE-memory comparison. I’m doing the final local sanity checks and one update check, then I’ll assemble the numbered report with the complete per-file measurements and confidence limits.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'agent-reach check-update' in C:\Users\shubh\c language
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$gccDir='"'C:\\Users\\shubh\\AppData\\Local\\Temp\\c-backend-study-gcc-2560d5a90fe24bd68b6612c9c315caa1'; "'$tccDir='"'C:\\Users\\shubh\\AppData\\Local\\Temp\\c-backend-study-tcc-out-4f8c0477f63549dbad84d897b37a6c5a'; "'$g=Get-ChildItem -LiteralPath $gccDir -File -Filter '"'*.exe'; "'$t=Get-ChildItem -LiteralPath $tccDir -File -Filter '"'*.exe'; Write-Output ('GCC_EXE_COUNT='+"'$g.Count); Write-Output ('"'GCC_TOTAL_EXE_BYTES='+ (("'$g|Measure-Object Length -Sum).Sum)); Write-Output ('"'GCC_MIN_EXE_BYTES='+ (("'$g|Measure-Object Length -Minimum).Minimum)); Write-Output ('"'GCC_MAX_EXE_BYTES='+ (("'$g|Measure-Object Length -Maximum).Maximum)); Write-Output ('"'TCC_EXE_COUNT='+"'$t.Count); Write-Output ('"'TCC_TOTAL_EXE_BYTES='+ (("'$t|Measure-Object Length -Sum).Sum)); Write-Output ('"'TCC_MIN_EXE_BYTES='+ (("'$t|Measure-Object Length -Minimum).Minimum)); Write-Output ('"'TCC_MAX_EXE_BYTES='+ (("'$t|Measure-Object Length -Maximum).Maximum));' in C:\Users\shubh\c language
+ succeeded in 164ms:
+GCC_EXE_COUNT=26
+GCC_TOTAL_EXE_BYTES=10976376
+GCC_MIN_EXE_BYTES=270611
+GCC_MAX_EXE_BYTES=468187
+TCC_EXE_COUNT=26
+TCC_TOTAL_EXE_BYTES=62976
+TCC_MIN_EXE_BYTES=2048
+TCC_MAX_EXE_BYTES=2560
+
+ succeeded in 1529ms:
+当前版本: v1.5.0
+✅ 已是最新版本
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$g=10976376;$t=62976;$gb=4773.076;$tb=478.264;Write-Output ('"'TIME_RATIO={0:N2}' -f ("'$gb/$tb));Write-Output ('"'TOTAL_BINARY_RATIO={0:N2}' -f ("'$g/$t));Write-Output ('"'GCC_AVG={0:N2}' -f ("'$g/26));Write-Output ('"'TCC_AVG={0:N2}' -f ("'$t/26));Write-Output ('"'GCC_BATCH_S={0:N3}' -f ("'$gb/1000));Write-Output ('"'TCC_BATCH_S={0:N3}' -f ("'$tb/1000))' in C:\Users\shubh\c language
+ succeeded in 105ms:
+TIME_RATIO=9.98
+TOTAL_BINARY_RATIO=174.29
+GCC_AVG=4,22,168.31
+TCC_AVG=2,422.15
+GCC_BATCH_S=4.773
+TCC_BATCH_S=0.478
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$obj='"'C:\\msys64\\mingw64\\bin\\objdump.exe';"'$g='"'C:\\Users\\shubh\\AppData\\Local\\Temp\\c-backend-study-gcc-2560d5a90fe24bd68b6612c9c315caa1\\prime number finding.exe';"'$t='"'C:\\Users\\shubh\\AppData\\Local\\Temp\\c-backend-study-tcc-out-4f8c0477f63549dbad84d897b37a6c5a\\prime number finding.exe';Write-Output '--- GCC objdump -p DLL Name lines ---';& "'$obj -p $g | Select-String '"'DLL Name';Write-Output '--- TCC objdump -p DLL Name lines ---';& "'$obj -p $t | Select-String '"'DLL Name';Write-Output '--- file headers ---';& "'$obj -f $g;& $obj -f $t' in C:\Users\shubh\c language
+ succeeded in 725ms:
+--- GCC objdump -p DLL Name lines ---
+
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+--- TCC objdump -p DLL Name lines ---
+	DLL Name: msvcrt.dll
+--- file headers ---
+
+C:\Users\shubh\AppData\Local\Temp\c-backend-study-gcc-2560d5a90fe24bd68b6612c9c315caa1\prime number finding.exe:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x0000013b:
+HAS_RELOC, EXEC_P, HAS_DEBUG, HAS_SYMS, HAS_LOCALS, D_PAGED
+start address 0x0000000140001460
+
+
+C:\Users\shubh\AppData\Local\Temp\c-backend-study-tcc-out-4f8c0477f63549dbad84d897b37a6c5a\prime number finding.exe:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x00000102:
+EXEC_P, D_PAGED
+start address 0x0000000000401110
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$a=162602;$b=375+13246+63459+33699+120148+4008+1643+13112;Write-Output ('"'GCC_MiB={0:N1}' -f ("'$a/1024));Write-Output ('"'CLANG_MiB={0:N1}' -f ("'$b/1024));Write-Output ('"'CLANG_KB='+"'$b)' in C:\Users\shubh\c language
+ succeeded in 215ms:
+GCC_MiB=158.8
+CLANG_MiB=243.8
+CLANG_KB=249690
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$paths=@('"'C:\\msys64\\mingw64','C:\\msys64');foreach("'$p in $paths){if(Test-Path $p){$m=Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue|Measure-Object Length -Sum;Write-Output ($p+'"' FILES='+"'$m.Count+'"' BYTES='+"'$m.Sum+'"' MIB={0:N1}' -f ("'$m.Sum/1MB))}}' in C:\Users\shubh\c language
+ succeeded in 2400ms:
+C:\msys64\mingw64 FILES=33012 BYTES=931453932 MIB=888.3
+C:\msys64 FILES=48753 BYTES=1394765664 MIB=1,330.2
+
+codex
+1. MinGW GCC baseline
+
+Scope:
+
+- Folder: `C:\Users\shubh\c language`
+- 28 `.c` files found:
+  - 27 non-empty files compiled
+  - 1 zero-byte file skipped: `Q3 sum and diff of two no.c`
+- One `.cpp` file was tested separately.
+- Outputs were written to temporary directories; original files were not modified.
+- No optimization flags were used.
+
+Compiler command pattern:
+
+```text
+"C:\msys64\mingw64\bin\gcc.exe" "SOURCE.c" -o "OUTPUT.exe"
+```
+
+Version output:
+
+```text
+gcc.exe (Rev5, Built by MSYS2 project) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+```
+
+Batch output:
+
+```text
+COUNT=27
+BATCH_MS=4,773.076
+SUCCESSES=26
+FAILURES=1
+```
+
+The user-reported 1.898-second single-file timing was not reproduced. Direct standalone timings for `prime number finding.c` were:
+
+```text
+RUN=1 SECONDS=0.252895 OUTPUT_BYTES=467470
+RUN=2 SECONDS=0.223406 OUTPUT_BYTES=467470
+RUN=3 SECONDS=0.206292 OUTPUT_BYTES=467470
+```
+
+The executable size exactly matched the reported 467,470 bytes.
+
+GCC failure:
+
+```text
+C:\Users\shubh\c language\swaping of 2 numbers.c: In function 'main':
+C:\Users\shubh\c language\swaping of 2 numbers.c:71:1: error: 'else' without a previous 'if'
+   71 | else
+      | ^~~~
+```
+
+Per-file results:
+
+```text
+File                                                   GCC ms     EXE bytes
+addition of 2 numbers in c language.c                   161.154    270659
+area of circle and volume of cylinder in c language.c   197.710    467674
+area of cirlce in c language.c                          221.978    467651
+Area of rectangle in c language.c                       164.108    467654
+area of triangle in c language.c                        201.344    467653
+C language hello wolrd program.c                        221.493    270618
+C language scanf program.c                              210.743    467647
+calculator in c language using conditions statements.c  222.590    468187
+call function return c language.c                       220.283    270655
+celcius to fahrenheight c language.c                    156.425    467657
+check number is even or odd.c                           145.376    467477
+circumference of a circle in c language.c               157.460    467662
+factorial of a number using for loop.c                  157.708    467486
+Increment and decrement.c                               154.016    270611
+largest of 2 numbers.c                                  169.336    467470
+prime number finding.c                                  169.711    467470
+rough 4.c                                               144.724    270761
+rough c language.c                                      164.225    467620
+rough.c                                                 151.987    467447
+rough2.c                                                241.884    270759
+rough3.c                                                184.369    467447
+simple intrest in c language.c                         164.789    467651
+sum of 2 number in c language.c                         153.705    467652
+swap 2 numbers using third variable in c language.c     163.442    467672
+swaping of 2 numbers.c                                  44.403          0
+table of a number using looping.c                       170.921    467481
+volume of cylinder in c language.c                      156.480    467655
+```
+
+The valid GCC outputs totaled 10,976,376 bytes. The current entire `C:\msys64\mingw64` tree occupies about 888.3 MiB, but that includes many packages and is not a clean compiler-only footprint.
+
+2. TinyCC hands-on test
+
+I used TinyCC 0.9.27 x86_64 for Windows.
+
+The upstream TinyCC GitHub repository currently has no official packaged releases: [TinyCC releases](https://github.com/TinyCC/tinycc/releases). The Windows binary came from this archived third-party release: [tcc-0.9.27-win64-bin](https://github.com/phoenixthrush/Tiny-C-Compiler/releases/tag/0.9.27-win64).
+
+Downloaded archive:
+
+```text
+Archive bytes: 489586
+SHA256: 34A721949A2583FDFF725312DA092FA0F5F1F284B702E6F811C6954714FAABB2
+```
+
+Extracted install:
+
+```text
+Extracted file bytes: 1713582
+Approximate extracted size: 1.63 MiB
+Version: tcc version 0.9.27 (x86_64 Windows)
+```
+
+The upstream documentation describes TinyCC as supporting ANSI C, most C99, and GNU C extensions, not C++: [TinyCC reference documentation](https://bellard.org/tcc/tcc-doc.html).
+
+Command pattern:
+
+```text
+"C:\...\tcc.exe" "SOURCE.c" -o "OUTPUT.exe"
+```
+
+Batch output:
+
+```text
+COUNT=27
+BATCH_MS=478.264
+SUCCESSES=26
+FAILURES=1
+```
+
+TinyCC was approximately 9.98 times faster than GCC for this batch:
+
+```text
+GCC: 4.773 seconds
+TCC: 0.478 seconds
+```
+
+Per-file results:
+
+```text
+File                                                   TCC ms     EXE bytes
+addition of 2 numbers in c language.c                    26.821       2048
+area of circle and volume of cylinder in c language.c    15.268       2560
+area of cirlce in c language.c                           13.164       2560
+Area of rectangle in c language.c                        13.425       2560
+area of triangle in c language.c                         13.523       2560
+C language hello wolrd program.c                         14.044       2048
+C language scanf program.c                               14.990       2560
+calculator in c language using conditions statements.c   14.881       2560
+call function return c language.c                        13.561       2048
+celcius to fahrenheight c language.c                     14.890       2560
+check number is even or odd.c                            15.146       2560
+circumference of a circle in c language.c                12.965       2560
+factorial of a number using for loop.c                   13.312       2560
+Increment and decrement.c                                14.960       2048
+largest of 2 numbers.c                                   14.138       2560
+prime number finding.c                                   13.729       2560
+rough 4.c                                                12.841       2048
+rough c language.c                                       17.322       2560
+rough.c                                                  13.259       2048
+rough2.c                                                 13.531       2048
+rough3.c                                                 14.720       2560
+simple intrest in c language.c                          12.713       2560
+sum of 2 number in c language.c                          13.668       2560
+swap 2 numbers using third variable in c language.c      14.635       2560
+swaping of 2 numbers.c                                   13.227          0
+table of a number using looping.c                        16.993       2560
+volume of cylinder in c language.c                       18.684       2560
+```
+
+TinyCC failure:
+
+```text
+C:/Users/shubh/c language/swaping of 2 numbers.c:72: error: identifier expected
+```
+
+The same malformed source failed under both compilers. GCC gave the more specific diagnostic.
+
+TinyCC produced much smaller executables:
+
+```text
+GCC successful outputs:
+  Total: 10,976,376 bytes
+  Average: 422,168 bytes
+
+TCC successful outputs:
+  Total: 62,976 bytes
+  Average: 2,422 bytes
+```
+
+This size difference is not a pure quality comparison. The generated files use different runtime/linking strategies. `objdump` showed:
+
+```text
+GCC imports: KERNEL32.dll, msvcrt.dll
+TCC imports: msvcrt.dll
+```
+
+Both produced PE x86-64 executables in this test.
+
+C++ test:
+
+```text
+G++ command:
+"C:\msys64\mingw64\bin\g++.exe" "c language info by print program.cpp" -o "output.exe"
+
+Exit: 0
+Time: 417.851 ms
+Executable: 467484 bytes
+```
+
+TinyCC:
+
+```text
+"C:\...\tcc.exe" "c language info by print program.cpp" -o "output.exe"
+```
+
+Output:
+
+```text
+Exit: 1
+STDERR:
+C:/Users/shubh/c language/c language info by print program.cpp: error: unrecognized file type
+```
+
+Runtime spot checks:
+
+- `C language hello wolrd program.c`: GCC and TCC both printed `Hello world`.
+- `addition of 2 numbers in c language.c`: both printed `30`.
+- `Increment and decrement.c`: both printed `9` and `9`.
+- `table of a number using looping.c`, input `7`: outputs matched exactly.
+- `C language scanf program.c`, input `6 7`: both printed multiplication result `42`.
+- `prime number finding.c`, input `17`: both printed the correct prime result, but GCC exited with code `0` while TCC exited with code `22`.
+
+The prime source reaches the end of `main` without an explicit `return 0;`. I am not calling the TCC exit-code difference a confirmed compiler bug, but it is a real observed reliability/compatibility difference.
+
+I did not exhaustively execute every generated binary, so compilation success is not proof of full semantic correctness.
+
+3. Zig
+
+Zig was not installed locally:
+
+```text
+not installed
+```
+
+I did not download it because the official Windows x86_64 archive is large relative to the project’s lightweight goal.
+
+The official Zig download page lists:
+
+```text
+Zig 0.16.0 Windows x86_64 ZIP: 93 MiB
+Zig current development Windows x86_64 ZIP: 96 MiB
+```
+
+Source: [official Zig downloads](https://ziglang.org/download/).
+
+Zig is technically attractive because `zig cc` and `zig c++` use an embedded Clang-based toolchain and can target multiple platforms from a self-contained installation. See [Zig cc documentation](https://zig.guide/working-with-c/zig-cc/).
+
+Status:
+
+- Not hands-on tested here.
+- No local compile times or binary sizes should be inferred.
+- It is portable, but 93 MiB compressed is much larger than TinyCC and substantially larger than a minimal extension backend should ideally be.
+
+4. Clang and LLVM on Windows
+
+I did not install LLVM/Clang because the Windows packages are large.
+
+The LLVM 22.1.7 release lists approximately:
+
+```text
+LLVM Windows installer: 434.5 MB
+clang+llvm Windows archive: approximately 822 MB
+```
+
+Source: [LLVM 22.1.7 release assets](https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.7).
+
+LLVM’s own Windows build documentation also reports approximately 3 GB for the source tree and approximately 5 GB for Release build outputs when building LLVM locally: [LLVM Windows build documentation](https://llvm.org/docs/GettingStartedVS.html).
+
+These are package/build figures, not a clean extracted footprint measured on this machine.
+
+Compile speed versus GCC:
+
+There is no reliable universal answer. Clang and GCC are normally within the same general order of magnitude, but the winner depends on:
+
+- optimization level;
+- source structure;
+- C versus C++;
+- standard-library headers;
+- target ABI;
+- linker;
+- filesystem and antivirus overhead;
+- compiler version.
+
+For example, one C++17 standard-library-header benchmark reported GCC faster than Clang for that workload, while an older large-codebase benchmark reported Clang faster on several projects. These are not Windows measurements and should not be treated as universal constants: [C++ standard-header benchmark](https://github.com/whatchamacallem/cxx-std-include-bench/), [GCC/Clang compile-speed benchmark](https://github.com/jeremy-rifkin/compile-speed-benchmarks).
+
+C17 and C++17 support:
+
+- Clang supports C17 mode and describes standard C support as mostly feature-complete.
+- Clang 5 and later implement all C++17 language features.
+- Clang’s official documentation describes C++17 support as fully implemented.
+- GCC’s official documentation describes C17 as substantially complete and C++17 as almost fully supported, with C++17 ABI stability from GCC 9 onward.
+
+Sources:
+
+- [Clang C status](https://clang.llvm.org/c_status.html)
+- [Clang C++ status](https://clang.llvm.org/cxx_status)
+- [Clang user manual](https://clang.llvm.org/docs/UsersManual.html)
+- [GCC C status](https://gcc.gnu.org/projects/c-status.html)
+- [GCC C++ status](https://gcc.gnu.org/projects/cxx-status.html)
+
+Windows reliability consideration:
+
+Clang is mature overall, but Clang’s own user manual describes MinGW/Cygming support as experimental in some configurations. GCC already compiled this real MinGW corpus successfully except for the source file that is genuinely malformed.
+
+For this specific first-year Windows audience, Clang’s standards maturity is excellent, but its Windows package footprint and integration complexity are disadvantages.
+
+5. Ubuntu and Linux
+
+No live Ubuntu installation was available for a hands-on apt measurement. The following figures come from Ubuntu 24.04 package metadata.
+
+Important distinction: `build-essential` and `clang` are mostly meta-packages. Their tiny individual package sizes do not represent the total compiler installation.
+
+GCC through `build-essential`:
+
+Ubuntu’s `build-essential` package depends on GCC, G++, libc development headers, Make, and packaging tools. The meta-package itself is only approximately 17–21 KB, but the dependencies dominate the disk usage.
+
+Representative amd64 installed sizes:
+
+```text
+gcc-13-x86-64-linux-gnu       61,333 KB
+cpp-13-x86-64-linux-gnu       30,807 KB
+g++-13-x86-64-linux-gnu       33,545 KB
+libstdc++-13-dev              21,662 KB
+libc6-dev                     13,112 KB
+dpkg-dev                       1,721 KB
+make                             404 KB
+build-essential                   ~18 KB
+```
+
+These listed components alone total approximately:
+
+```text
+162,602 KB
+158.8 MiB
+```
+
+This is a lower-bound component sum. A fresh machine also needs additional dependencies such as binutils and GCC support libraries, so the actual apt disk increase is larger and depends on what Ubuntu already has installed.
+
+Sources:
+
+- [Ubuntu build-essential](https://packages.ubuntu.com/noble/build-essential)
+- [Ubuntu GCC package](https://packages.ubuntu.com/noble/amd64/gcc-13-x86-64-linux-gnu)
+- [Ubuntu C preprocessor](https://packages.ubuntu.com/en/noble/cpp-13-x86-64-linux-gnu)
+- [Ubuntu G++ package](https://packages.ubuntu.com/ca/noble/amd64/g%2B%2B-13-x86-64-linux-gnu)
+- [Ubuntu libstdc++ development package](https://packages.ubuntu.com/en/noble-updates/libstdc%2B%2B-13-dev)
+- [Ubuntu libc6-dev](https://packages.ubuntu.com/noble/amd64/libc6-dev)
+- [Ubuntu Make](https://packages.ubuntu.com/noble/amd64/make)
+- [Ubuntu dpkg-dev](https://packages.ubuntu.com/noble/amd64/dpkg-dev)
+
+Clang through apt:
+
+Representative amd64 installed sizes include:
+
+```text
+clang-18                      375 KB
+libclang-common-18-dev      13,246 KB
+libclang-cpp18              63,459 KB
+libclang1-18                33,699 KB
+libllvm18                   120,148 KB
+llvm-18-linker-tools          4,008 KB
+llvm-18-runtime               1,643 KB
+libc6-dev                    13,112 KB
+```
+
+These components total approximately:
+
+```text
+249,690 KB
+243.8 MiB
+```
+
+Again, that is a package-component estimate, not a live apt transaction. Installing additional Clang tools, development headers, debuggers, or alternate runtimes increases it.
+
+Sources:
+
+- [Ubuntu clang](https://packages.ubuntu.com/noble/amd64/clang)
+- [Ubuntu libclang-common](https://packages.ubuntu.com/en/noble-updates/libclang-common-18-dev)
+- [Ubuntu libclang-cpp](https://packages.ubuntu.com/questing/libclang-cpp18)
+- [Ubuntu libclang1](https://packages.ubuntu.com/en/noble/libclang1-18)
+- [Ubuntu libllvm18](https://packages.ubuntu.com/en/noble/libs/libllvm18)
+- [Ubuntu LLVM linker tools](https://packages.ubuntu.com/da/noble/llvm-18-linker-tools)
+- [Ubuntu LLVM runtime](https://packages.ubuntu.com/en/noble-updates/llvm-18-runtime)
+
+Memory and reliability compared with cpptools:
+
+GCC and Clang command-line compilation processes are normally short-lived. They do not inherently maintain a resident workspace index, translation-unit cache, or IntelliSense database.
+
+The cpptools architecture is different. Microsoft’s own troubleshooting documentation says it runs a `cpptools` process per VS Code instance and a `cpptools-srv` process for each active source file: [cpptools performance documentation](https://github.com/microsoft/vscode-cpptools/wiki/Troubleshooting-Performance-Issues).
+
+The cpptools issue tracker contains reports of:
+
+- continuously growing IntelliSense memory;
+- multi-gigabyte memory use;
+- IntelliSense crashes;
+- high CPU usage while scanning/indexing;
+- cache directories growing to many gigabytes.
+
+Examples:
+
+- [IntelliSense memory growth issue](https://github.com/microsoft/vscode-cpptools/issues/4119)
+- [Reported 7 GB cpptools memory use](https://github.com/microsoft/vscode-cpptools/issues/5574)
+- [Excessive memory usage issue](https://github.com/microsoft/vscode-cpptools/issues/13205)
+
+Conclusion for Linux:
+
+- GCC and Clang can consume substantial memory on very large optimized builds or template-heavy C++ projects.
+- I found no evidence of a generally comparable always-running indexing problem in the compiler itself.
+- This does not prove that GCC or Clang never have memory bugs.
+- I did not measure peak RSS for the local Windows compiler runs, so I will not invent RAM numbers.
+
+6. Recommendation
+
+Primary backend: GCC plus G++
+
+For this C-and-C++ extension, GCC/G++ is the best primary backend.
+
+Reasons:
+
+1. It supports both required languages.
+
+TinyCC is genuinely the smallest and fastest tested option, but it rejected the real `.cpp` file immediately:
+
+```text
+error: unrecognized file type
+```
+
+2. It was reliable on the real corpus.
+
+GCC compiled 26 of 27 non-empty C programs. The only failure was caused by an actual syntax error in the student’s source. It also compiled the C++ file successfully.
+
+3. The existing machine already has a working toolchain.
+
+The machine already contains:
+
+```text
+C:\msys64\mingw64\bin\gcc.exe
+C:\msys64\mingw64\bin\g++.exe
+```
+
+The extension can first detect these paths and avoid installing anything.
+
+4. It has mature C17 and C++17 support.
+
+GCC 16.1 is more than adequate for first-year C/C++ coursework, including C17 and C++17.
+
+5. It avoids the TCC compatibility risks.
+
+TinyCC’s advantages are substantial:
+
+```text
+Compressed download: 478.1 KiB
+Extracted files: approximately 1.63 MiB
+Corpus batch: 0.478 seconds
+```
+
+However:
+
+- C only;
+- no C++ support;
+- upstream packaged releases are weak;
+- the Windows binary tested came from an archived third-party repository;
+- it produced a nonzero exit code for the valid prime-number program despite matching the expected output.
+
+Therefore, TCC is a good optional C-only “fast mode” or educational experiment, but not the default backend for a C/C++ extension.
+
+6. It is easier to make the extension lightweight without making the compiler lightweight.
+
+The extension should remain minimal and avoid resident parsing/indexing. It can:
+
+- detect `gcc.exe` and `g++.exe`;
+- compile only on explicit Run/Build;
+- use `-std=c17` for C and `-std=c++17` for C++;
+- capture stdout, stderr, exit code, and executable path;
+- present compiler diagnostics directly;
+- avoid implementing its own IntelliSense initially.
+
+Recommended backend policy:
+
+```text
+Primary:
+  Detect existing MinGW GCC/G++.
+  Use gcc for .c and g++ for .cpp/.cc/.cxx.
+
+Fallback:
+  Offer guided installation of a tested MinGW-w64 GCC bundle.
+
+Optional:
+  Offer TinyCC only for explicitly selected C-only builds.
+
+Not primary:
+  Zig, because the Windows archive is approximately 93 MiB.
+  LLVM/Clang, because the Windows installer is approximately 434.5 MB.
+```
+
+Final decision:
+
+Use GCC/G++ as the production backend. Keep TinyCC as an optional C-only backend if very small download size and extremely fast compilation are more important than C++ support and maximum compatibility.
+tokens used
+250,685
+1. MinGW GCC baseline
+
+Scope:
+
+- Folder: `C:\Users\shubh\c language`
+- 28 `.c` files found:
+  - 27 non-empty files compiled
+  - 1 zero-byte file skipped: `Q3 sum and diff of two no.c`
+- One `.cpp` file was tested separately.
+- Outputs were written to temporary directories; original files were not modified.
+- No optimization flags were used.
+
+Compiler command pattern:
+
+```text
+"C:\msys64\mingw64\bin\gcc.exe" "SOURCE.c" -o "OUTPUT.exe"
+```
+
+Version output:
+
+```text
+gcc.exe (Rev5, Built by MSYS2 project) 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+```
+
+Batch output:
+
+```text
+COUNT=27
+BATCH_MS=4,773.076
+SUCCESSES=26
+FAILURES=1
+```
+
+The user-reported 1.898-second single-file timing was not reproduced. Direct standalone timings for `prime number finding.c` were:
+
+```text
+RUN=1 SECONDS=0.252895 OUTPUT_BYTES=467470
+RUN=2 SECONDS=0.223406 OUTPUT_BYTES=467470
+RUN=3 SECONDS=0.206292 OUTPUT_BYTES=467470
+```
+
+The executable size exactly matched the reported 467,470 bytes.
+
+GCC failure:
+
+```text
+C:\Users\shubh\c language\swaping of 2 numbers.c: In function 'main':
+C:\Users\shubh\c language\swaping of 2 numbers.c:71:1: error: 'else' without a previous 'if'
+   71 | else
+      | ^~~~
+```
+
+Per-file results:
+
+```text
+File                                                   GCC ms     EXE bytes
+addition of 2 numbers in c language.c                   161.154    270659
+area of circle and volume of cylinder in c language.c   197.710    467674
+area of cirlce in c language.c                          221.978    467651
+Area of rectangle in c language.c                       164.108    467654
+area of triangle in c language.c                        201.344    467653
+C language hello wolrd program.c                        221.493    270618
+C language scanf program.c                              210.743    467647
+calculator in c language using conditions statements.c  222.590    468187
+call function return c language.c                       220.283    270655
+celcius to fahrenheight c language.c                    156.425    467657
+check number is even or odd.c                           145.376    467477
+circumference of a circle in c language.c               157.460    467662
+factorial of a number using for loop.c                  157.708    467486
+Increment and decrement.c                               154.016    270611
+largest of 2 numbers.c                                  169.336    467470
+prime number finding.c                                  169.711    467470
+rough 4.c                                               144.724    270761
+rough c language.c                                      164.225    467620
+rough.c                                                 151.987    467447
+rough2.c                                                241.884    270759
+rough3.c                                                184.369    467447
+simple intrest in c language.c                         164.789    467651
+sum of 2 number in c language.c                         153.705    467652
+swap 2 numbers using third variable in c language.c     163.442    467672
+swaping of 2 numbers.c                                  44.403          0
+table of a number using looping.c                       170.921    467481
+volume of cylinder in c language.c                      156.480    467655
+```
+
+The valid GCC outputs totaled 10,976,376 bytes. The current entire `C:\msys64\mingw64` tree occupies about 888.3 MiB, but that includes many packages and is not a clean compiler-only footprint.
+
+2. TinyCC hands-on test
+
+I used TinyCC 0.9.27 x86_64 for Windows.
+
+The upstream TinyCC GitHub repository currently has no official packaged releases: [TinyCC releases](https://github.com/TinyCC/tinycc/releases). The Windows binary came from this archived third-party release: [tcc-0.9.27-win64-bin](https://github.com/phoenixthrush/Tiny-C-Compiler/releases/tag/0.9.27-win64).
+
+Downloaded archive:
+
+```text
+Archive bytes: 489586
+SHA256: 34A721949A2583FDFF725312DA092FA0F5F1F284B702E6F811C6954714FAABB2
+```
+
+Extracted install:
+
+```text
+Extracted file bytes: 1713582
+Approximate extracted size: 1.63 MiB
+Version: tcc version 0.9.27 (x86_64 Windows)
+```
+
+The upstream documentation describes TinyCC as supporting ANSI C, most C99, and GNU C extensions, not C++: [TinyCC reference documentation](https://bellard.org/tcc/tcc-doc.html).
+
+Command pattern:
+
+```text
+"C:\...\tcc.exe" "SOURCE.c" -o "OUTPUT.exe"
+```
+
+Batch output:
+
+```text
+COUNT=27
+BATCH_MS=478.264
+SUCCESSES=26
+FAILURES=1
+```
+
+TinyCC was approximately 9.98 times faster than GCC for this batch:
+
+```text
+GCC: 4.773 seconds
+TCC: 0.478 seconds
+```
+
+Per-file results:
+
+```text
+File                                                   TCC ms     EXE bytes
+addition of 2 numbers in c language.c                    26.821       2048
+area of circle and volume of cylinder in c language.c    15.268       2560
+area of cirlce in c language.c                           13.164       2560
+Area of rectangle in c language.c                        13.425       2560
+area of triangle in c language.c                         13.523       2560
+C language hello wolrd program.c                         14.044       2048
+C language scanf program.c                               14.990       2560
+calculator in c language using conditions statements.c   14.881       2560
+call function return c language.c                        13.561       2048
+celcius to fahrenheight c language.c                     14.890       2560
+check number is even or odd.c                            15.146       2560
+circumference of a circle in c language.c                12.965       2560
+factorial of a number using for loop.c                   13.312       2560
+Increment and decrement.c                                14.960       2048
+largest of 2 numbers.c                                   14.138       2560
+prime number finding.c                                   13.729       2560
+rough 4.c                                                12.841       2048
+rough c language.c                                       17.322       2560
+rough.c                                                  13.259       2048
+rough2.c                                                 13.531       2048
+rough3.c                                                 14.720       2560
+simple intrest in c language.c                          12.713       2560
+sum of 2 number in c language.c                          13.668       2560
+swap 2 numbers using third variable in c language.c      14.635       2560
+swaping of 2 numbers.c                                   13.227          0
+table of a number using looping.c                        16.993       2560
+volume of cylinder in c language.c                       18.684       2560
+```
+
+TinyCC failure:
+
+```text
+C:/Users/shubh/c language/swaping of 2 numbers.c:72: error: identifier expected
+```
+
+The same malformed source failed under both compilers. GCC gave the more specific diagnostic.
+
+TinyCC produced much smaller executables:
+
+```text
+GCC successful outputs:
+  Total: 10,976,376 bytes
+  Average: 422,168 bytes
+
+TCC successful outputs:
+  Total: 62,976 bytes
+  Average: 2,422 bytes
+```
+
+This size difference is not a pure quality comparison. The generated files use different runtime/linking strategies. `objdump` showed:
+
+```text
+GCC imports: KERNEL32.dll, msvcrt.dll
+TCC imports: msvcrt.dll
+```
+
+Both produced PE x86-64 executables in this test.
+
+C++ test:
+
+```text
+G++ command:
+"C:\msys64\mingw64\bin\g++.exe" "c language info by print program.cpp" -o "output.exe"
+
+Exit: 0
+Time: 417.851 ms
+Executable: 467484 bytes
+```
+
+TinyCC:
+
+```text
+"C:\...\tcc.exe" "c language info by print program.cpp" -o "output.exe"
+```
+
+Output:
+
+```text
+Exit: 1
+STDERR:
+C:/Users/shubh/c language/c language info by print program.cpp: error: unrecognized file type
+```
+
+Runtime spot checks:
+
+- `C language hello wolrd program.c`: GCC and TCC both printed `Hello world`.
+- `addition of 2 numbers in c language.c`: both printed `30`.
+- `Increment and decrement.c`: both printed `9` and `9`.
+- `table of a number using looping.c`, input `7`: outputs matched exactly.
+- `C language scanf program.c`, input `6 7`: both printed multiplication result `42`.
+- `prime number finding.c`, input `17`: both printed the correct prime result, but GCC exited with code `0` while TCC exited with code `22`.
+
+The prime source reaches the end of `main` without an explicit `return 0;`. I am not calling the TCC exit-code difference a confirmed compiler bug, but it is a real observed reliability/compatibility difference.
+
+I did not exhaustively execute every generated binary, so compilation success is not proof of full semantic correctness.
+
+3. Zig
+
+Zig was not installed locally:
+
+```text
+not installed
+```
+
+I did not download it because the official Windows x86_64 archive is large relative to the project’s lightweight goal.
+
+The official Zig download page lists:
+
+```text
+Zig 0.16.0 Windows x86_64 ZIP: 93 MiB
+Zig current development Windows x86_64 ZIP: 96 MiB
+```
+
+Source: [official Zig downloads](https://ziglang.org/download/).
+
+Zig is technically attractive because `zig cc` and `zig c++` use an embedded Clang-based toolchain and can target multiple platforms from a self-contained installation. See [Zig cc documentation](https://zig.guide/working-with-c/zig-cc/).
+
+Status:
+
+- Not hands-on tested here.
+- No local compile times or binary sizes should be inferred.
+- It is portable, but 93 MiB compressed is much larger than TinyCC and substantially larger than a minimal extension backend should ideally be.
+
+4. Clang and LLVM on Windows
+
+I did not install LLVM/Clang because the Windows packages are large.
+
+The LLVM 22.1.7 release lists approximately:
+
+```text
+LLVM Windows installer: 434.5 MB
+clang+llvm Windows archive: approximately 822 MB
+```
+
+Source: [LLVM 22.1.7 release assets](https://github.com/llvm/llvm-project/releases/tag/llvmorg-22.1.7).
+
+LLVM’s own Windows build documentation also reports approximately 3 GB for the source tree and approximately 5 GB for Release build outputs when building LLVM locally: [LLVM Windows build documentation](https://llvm.org/docs/GettingStartedVS.html).
+
+These are package/build figures, not a clean extracted footprint measured on this machine.
+
+Compile speed versus GCC:
+
+There is no reliable universal answer. Clang and GCC are normally within the same general order of magnitude, but the winner depends on:
+
+- optimization level;
+- source structure;
+- C versus C++;
+- standard-library headers;
+- target ABI;
+- linker;
+- filesystem and antivirus overhead;
+- compiler version.
+
+For example, one C++17 standard-library-header benchmark reported GCC faster than Clang for that workload, while an older large-codebase benchmark reported Clang faster on several projects. These are not Windows measurements and should not be treated as universal constants: [C++ standard-header benchmark](https://github.com/whatchamacallem/cxx-std-include-bench/), [GCC/Clang compile-speed benchmark](https://github.com/jeremy-rifkin/compile-speed-benchmarks).
+
+C17 and C++17 support:
+
+- Clang supports C17 mode and describes standard C support as mostly feature-complete.
+- Clang 5 and later implement all C++17 language features.
+- Clang’s official documentation describes C++17 support as fully implemented.
+- GCC’s official documentation describes C17 as substantially complete and C++17 as almost fully supported, with C++17 ABI stability from GCC 9 onward.
+
+Sources:
+
+- [Clang C status](https://clang.llvm.org/c_status.html)
+- [Clang C++ status](https://clang.llvm.org/cxx_status)
+- [Clang user manual](https://clang.llvm.org/docs/UsersManual.html)
+- [GCC C status](https://gcc.gnu.org/projects/c-status.html)
+- [GCC C++ status](https://gcc.gnu.org/projects/cxx-status.html)
+
+Windows reliability consideration:
+
+Clang is mature overall, but Clang’s own user manual describes MinGW/Cygming support as experimental in some configurations. GCC already compiled this real MinGW corpus successfully except for the source file that is genuinely malformed.
+
+For this specific first-year Windows audience, Clang’s standards maturity is excellent, but its Windows package footprint and integration complexity are disadvantages.
+
+5. Ubuntu and Linux
+
+No live Ubuntu installation was available for a hands-on apt measurement. The following figures come from Ubuntu 24.04 package metadata.
+
+Important distinction: `build-essential` and `clang` are mostly meta-packages. Their tiny individual package sizes do not represent the total compiler installation.
+
+GCC through `build-essential`:
+
+Ubuntu’s `build-essential` package depends on GCC, G++, libc development headers, Make, and packaging tools. The meta-package itself is only approximately 17–21 KB, but the dependencies dominate the disk usage.
+
+Representative amd64 installed sizes:
+
+```text
+gcc-13-x86-64-linux-gnu       61,333 KB
+cpp-13-x86-64-linux-gnu       30,807 KB
+g++-13-x86-64-linux-gnu       33,545 KB
+libstdc++-13-dev              21,662 KB
+libc6-dev                     13,112 KB
+dpkg-dev                       1,721 KB
+make                             404 KB
+build-essential                   ~18 KB
+```
+
+These listed components alone total approximately:
+
+```text
+162,602 KB
+158.8 MiB
+```
+
+This is a lower-bound component sum. A fresh machine also needs additional dependencies such as binutils and GCC support libraries, so the actual apt disk increase is larger and depends on what Ubuntu already has installed.
+
+Sources:
+
+- [Ubuntu build-essential](https://packages.ubuntu.com/noble/build-essential)
+- [Ubuntu GCC package](https://packages.ubuntu.com/noble/amd64/gcc-13-x86-64-linux-gnu)
+- [Ubuntu C preprocessor](https://packages.ubuntu.com/en/noble/cpp-13-x86-64-linux-gnu)
+- [Ubuntu G++ package](https://packages.ubuntu.com/ca/noble/amd64/g%2B%2B-13-x86-64-linux-gnu)
+- [Ubuntu libstdc++ development package](https://packages.ubuntu.com/en/noble-updates/libstdc%2B%2B-13-dev)
+- [Ubuntu libc6-dev](https://packages.ubuntu.com/noble/amd64/libc6-dev)
+- [Ubuntu Make](https://packages.ubuntu.com/noble/amd64/make)
+- [Ubuntu dpkg-dev](https://packages.ubuntu.com/noble/amd64/dpkg-dev)
+
+Clang through apt:
+
+Representative amd64 installed sizes include:
+
+```text
+clang-18                      375 KB
+libclang-common-18-dev      13,246 KB
+libclang-cpp18              63,459 KB
+libclang1-18                33,699 KB
+libllvm18                   120,148 KB
+llvm-18-linker-tools          4,008 KB
+llvm-18-runtime               1,643 KB
+libc6-dev                    13,112 KB
+```
+
+These components total approximately:
+
+```text
+249,690 KB
+243.8 MiB
+```
+
+Again, that is a package-component estimate, not a live apt transaction. Installing additional Clang tools, development headers, debuggers, or alternate runtimes increases it.
+
+Sources:
+
+- [Ubuntu clang](https://packages.ubuntu.com/noble/amd64/clang)
+- [Ubuntu libclang-common](https://packages.ubuntu.com/en/noble-updates/libclang-common-18-dev)
+- [Ubuntu libclang-cpp](https://packages.ubuntu.com/questing/libclang-cpp18)
+- [Ubuntu libclang1](https://packages.ubuntu.com/en/noble/libclang1-18)
+- [Ubuntu libllvm18](https://packages.ubuntu.com/en/noble/libs/libllvm18)
+- [Ubuntu LLVM linker tools](https://packages.ubuntu.com/da/noble/llvm-18-linker-tools)
+- [Ubuntu LLVM runtime](https://packages.ubuntu.com/en/noble-updates/llvm-18-runtime)
+
+Memory and reliability compared with cpptools:
+
+GCC and Clang command-line compilation processes are normally short-lived. They do not inherently maintain a resident workspace index, translation-unit cache, or IntelliSense database.
+
+The cpptools architecture is different. Microsoft’s own troubleshooting documentation says it runs a `cpptools` process per VS Code instance and a `cpptools-srv` process for each active source file: [cpptools performance documentation](https://github.com/microsoft/vscode-cpptools/wiki/Troubleshooting-Performance-Issues).
+
+The cpptools issue tracker contains reports of:
+
+- continuously growing IntelliSense memory;
+- multi-gigabyte memory use;
+- IntelliSense crashes;
+- high CPU usage while scanning/indexing;
+- cache directories growing to many gigabytes.
+
+Examples:
+
+- [IntelliSense memory growth issue](https://github.com/microsoft/vscode-cpptools/issues/4119)
+- [Reported 7 GB cpptools memory use](https://github.com/microsoft/vscode-cpptools/issues/5574)
+- [Excessive memory usage issue](https://github.com/microsoft/vscode-cpptools/issues/13205)
+
+Conclusion for Linux:
+
+- GCC and Clang can consume substantial memory on very large optimized builds or template-heavy C++ projects.
+- I found no evidence of a generally comparable always-running indexing problem in the compiler itself.
+- This does not prove that GCC or Clang never have memory bugs.
+- I did not measure peak RSS for the local Windows compiler runs, so I will not invent RAM numbers.
+
+6. Recommendation
+
+Primary backend: GCC plus G++
+
+For this C-and-C++ extension, GCC/G++ is the best primary backend.
+
+Reasons:
+
+1. It supports both required languages.
+
+TinyCC is genuinely the smallest and fastest tested option, but it rejected the real `.cpp` file immediately:
+
+```text
+error: unrecognized file type
+```
+
+2. It was reliable on the real corpus.
+
+GCC compiled 26 of 27 non-empty C programs. The only failure was caused by an actual syntax error in the student’s source. It also compiled the C++ file successfully.
+
+3. The existing machine already has a working toolchain.
+
+The machine already contains:
+
+```text
+C:\msys64\mingw64\bin\gcc.exe
+C:\msys64\mingw64\bin\g++.exe
+```
+
+The extension can first detect these paths and avoid installing anything.
+
+4. It has mature C17 and C++17 support.
+
+GCC 16.1 is more than adequate for first-year C/C++ coursework, including C17 and C++17.
+
+5. It avoids the TCC compatibility risks.
+
+TinyCC’s advantages are substantial:
+
+```text
+Compressed download: 478.1 KiB
+Extracted files: approximately 1.63 MiB
+Corpus batch: 0.478 seconds
+```
+
+However:
+
+- C only;
+- no C++ support;
+- upstream packaged releases are weak;
+- the Windows binary tested came from an archived third-party repository;
+- it produced a nonzero exit code for the valid prime-number program despite matching the expected output.
+
+Therefore, TCC is a good optional C-only “fast mode” or educational experiment, but not the default backend for a C/C++ extension.
+
+6. It is easier to make the extension lightweight without making the compiler lightweight.
+
+The extension should remain minimal and avoid resident parsing/indexing. It can:
+
+- detect `gcc.exe` and `g++.exe`;
+- compile only on explicit Run/Build;
+- use `-std=c17` for C and `-std=c++17` for C++;
+- capture stdout, stderr, exit code, and executable path;
+- present compiler diagnostics directly;
+- avoid implementing its own IntelliSense initially.
+
+Recommended backend policy:
+
+```text
+Primary:
+  Detect existing MinGW GCC/G++.
+  Use gcc for .c and g++ for .cpp/.cc/.cxx.
+
+Fallback:
+  Offer guided installation of a tested MinGW-w64 GCC bundle.
+
+Optional:
+  Offer TinyCC only for explicitly selected C-only builds.
+
+Not primary:
+  Zig, because the Windows archive is approximately 93 MiB.
+  LLVM/Clang, because the Windows installer is approximately 434.5 MB.
+```
+
+Final decision:
+
+Use GCC/G++ as the production backend. Keep TinyCC as an optional C-only backend if very small download size and extremely fast compilation are more important than C++ support and maximum compatibility.

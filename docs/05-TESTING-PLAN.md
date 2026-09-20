@@ -38,6 +38,23 @@ pass/fail checklist, not asserted as a marketing claim. Flagged in
 5. **Cross-platform** — repeat functionality + setup-flow passes on Ubuntu/WSL once
    that environment exists (see `08-CROSS-PLATFORM-NOTES.md`).
 
-## Regression checklist (grows during Phase 2 dogfooding)
+## Regression checklist (grows during Phase 4 dogfooding)
 
-*(pending — filled in as real bugs are found during the 1-week personal test)*
+Seeded from real findings during Phase 0 research — not hypothetical:
+
+1. **TinyCC exit-code difference** (doc 01, hands-on confirmed): a C program that
+   reaches the end of `main` without an explicit `return 0;` gets exit code 0 under
+   GCC but 22 under TinyCC, despite identical stdout. Relevant only if/when the
+   optional TinyCC fast-mode ships — test explicitly once it does.
+2. **File paths containing spaces** — several files in the real test corpus already
+   have spaces in their names (e.g. "Area of rectangle in c language.c"). A known
+   class of bug in competing extensions (doc 02, `c-cpp-compile-run`'s general
+   "doesn't run" reports) even if the specific cited issue didn't confirm the exact
+   mechanism — test our own `execFile`-based approach against these exact real
+   filenames directly, don't assume `execFile`'s argument-array form (vs a shell
+   string) makes this a non-issue without checking.
+3. **PowerShell 5.1 vs 7 `&&` chaining** — must not rely on `&&` in any
+   terminal-sent command on a default Windows 10/11 PowerShell 5.1 environment.
+4. **Stale-binary-runs-after-failed-compile** — the exact bug the two-phase
+   architecture (doc 03) is designed to prevent; explicitly test that a broken
+   recompile never silently re-runs the last good binary.

@@ -55,18 +55,25 @@ src/
 Never ask the student to hand-edit JSON or touch System Environment Variables. On
 "Run":
 
-1. Check `PATH` (`where gcc` on Windows / `which gcc` on Ubuntu/WSL).
+1. Check `PATH` (`where gcc`/`where g++` on Windows / `which gcc`/`which g++` on
+   Ubuntu/WSL) — resolved as primary backend per doc 01.
 2. If not found, probe well-known install locations directly (Windows:
    `C:\msys64\ucrt64\bin\gcc.exe`, `C:\msys64\mingw64\bin\gcc.exe` — matches this
-   machine's real setup — `C:\MinGW\bin\gcc.exe`, `C:\TDM-GCC-64\bin\gcc.exe`,
-   `C:\w64devkit\bin\gcc.exe`, `C:\Program Files\LLVM\bin\clang.exe`; Ubuntu/WSL:
-   `/usr/bin/gcc`, `/usr/bin/clang`).
+   machine's real, confirmed-working setup — `C:\MinGW\bin\gcc.exe`,
+   `C:\TDM-GCC-64\bin\gcc.exe`; Ubuntu/WSL: `/usr/bin/gcc`, `/usr/bin/g++`).
 3. Check the extension's own `globalStorageUri` for a previously-bootstrapped portable
    compiler.
 4. If still nothing: show one dialog with two real options — "download a portable
-   compiler automatically" (no admin rights needed, extracts to `globalStorageUri`) or
-   "point me at your `gcc.exe` manually" (native file picker). On Ubuntu/WSL, offer to
-   run `sudo apt install -y build-essential` directly in an integrated terminal.
+   compiler automatically" or "point me at your `gcc.exe` manually" (native file
+   picker). On Ubuntu/WSL, offer to run `sudo apt install -y build-essential` directly
+   in an integrated terminal (confirmed ~159MiB real dependency footprint, per doc 01).
+
+**What the auto-download bootstrap actually fetches (resolved by doc 01):** not a
+generic "portable compiler" — specifically a portable MinGW-w64 GCC/G++ bundle (the
+extension's primary, C++-capable backend), since TinyCC's C-only limitation (it
+rejects `.cpp` files outright, confirmed in doc 01) disqualifies it as the universal
+fallback. TinyCC stays available as an explicit opt-in "fast C-only mode" setting
+(doc 01's ~10x compile-speed win on this real corpus), not the safety-net default.
 
 This is the mechanism that makes the "4 steps or fewer" target achievable even on a
 machine with nothing pre-installed — see doc 06.
